@@ -76,6 +76,10 @@ class AuditoriaProcesoCorteController extends Controller
                 })
                 ->get(),
             'CategoriaAccionCorrectiva' => CategoriaAccionCorrectiva::where('estado', 1)->get(),
+           /* 'procesoActualAQL' => AuditoriaAQL::take(500)->get(),
+            'procesoFinalAQL' => AuditoriaAQL::take(500)->get(),
+            'playeraActualAQL' => AuditoriaAQL::take(500)->get(),
+            'playeraFinalAQL' => AuditoriaAQL::take(500)->get(),*/
 
         ];
     }
@@ -85,7 +89,6 @@ class AuditoriaProcesoCorteController extends Controller
     {
         $pageSlug = '';
         $categorias = $this->cargarCategorias();
-
 
         $mesesEnEspanol = [
             'Enero',
@@ -110,9 +113,10 @@ class AuditoriaProcesoCorteController extends Controller
         $pageSlug = '';
         $categorias = $this->cargarCategorias();
         $auditorDato = Auth::user()->name;
-        //dd($userName);
+      //  dd($categorias);
 
         //dd($registroEvaluacionCorte->all()); 
+        
         $mesesEnEspanol = [
             'Enero',
             'Febrero',
@@ -154,6 +158,7 @@ class AuditoriaProcesoCorteController extends Controller
             'Diciembre'
         ];
         $categorias = $this->cargarCategorias();
+        
         $auditorDato = Auth::user()->name;
         // Obtener los datos de la solicitud
         $data = $request->all();

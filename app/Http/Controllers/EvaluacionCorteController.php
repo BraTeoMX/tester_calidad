@@ -61,15 +61,15 @@ class EvaluacionCorteController extends Controller
             'EncabezadoAuditoriaCorte' => EncabezadoAuditoriaCorteV2::all(),
             'auditoriasMarcadas' => AuditoriaMarcada::all(),
             'procesoActualAQL' => AuditoriaAQL::where('estatus', NULL)
-                ->where('area', 'AUDITORIA EN PROCESO')
+              //  ->where('area', 'AUDITORIA EN PROCESO')
                 ->whereDate('created_at', $fechaActual)
-                ->select('area','modulo','estilo', 'team_leader', 'turno', 'auditor')
+                ->select(/*'area',*/'modulo','estilo', 'team_leader', 'turno', 'auditor')
                 ->distinct()
                 ->get(),
             'procesoFinalAQL' => AuditoriaAQL::where('estatus', 1)
-                ->where('area', 'AUDITORIA EN PROCESO')
+               // ->where('area', 'AUDITORIA EN PROCESO')
                 ->whereDate('created_at', $fechaActual)
-                ->select('area','modulo','estilo', 'team_leader', 'turno', 'auditor')
+                ->select(/*'area',*/'modulo','estilo', 'team_leader', 'turno', 'auditor')
                 ->distinct()
                 ->get(),
         ];
@@ -117,6 +117,13 @@ class EvaluacionCorteController extends Controller
             ->orderBy('created_at', 'desc')
             ->orderBy('descripcion_parte', 'asc')
             ->get();
+            // Modifica la consulta para precargar las relaciones que uses en tu vista (ej: 'estilo', 'orden', 'auditor')
+       /* $registroEvaluacionCorte = EvaluacionCorte::with(['estilo', 'orden']) // <-- Agrega with() aquí
+            ->where('orden_id', $ordenId)
+            ->where('evento', $eventoId)
+            ->orderBy('created_at', 'desc')
+            ->orderBy('descripcion_parte', 'asc')
+            ->get();*/
         $encabezadoAuditoriaCorte = EncabezadoAuditoriaCorte::where('orden_id', $ordenId)
             ->where('evento', $eventoId)
             ->first();

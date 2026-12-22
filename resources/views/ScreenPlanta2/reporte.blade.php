@@ -19,14 +19,14 @@
                 <label for="fecha_inicio" class="form-label">Fecha de Inicio</label>
                 {{-- Cambiamos el id de fecha_reporte a fecha_inicio para mayor claridad --}}
                 <input type="date" class="form-control" id="fecha_inicio" name="fecha_inicio"
-                    value="{{ now()->format('Y-m-d') }}" required>
+                    value="{{ now()->format('Y-m-d') }}" style="color-scheme: dark;" required>
             </div>
         </div>
         <div class="col-md-4">
             <div class="form-group">
                 <label for="fecha_fin" class="form-label">Fecha de Fin</label>
                 <input type="date" class="form-control" id="fecha_fin" name="fecha_fin"
-                    value="{{ now()->format('Y-m-d') }}" required>
+                    value="{{ now()->format('Y-m-d') }}" style="color-scheme: dark;" required>
             </div>
         </div>
         <div class="col-md-2 d-flex align-items-end">
